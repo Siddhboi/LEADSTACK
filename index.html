@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadFlow Pro - Enterprise Lead Management</title>
+  <meta name="description" content="LeadFlow Pro is an enterprise-grade lead management dashboard for capturing, tracking, and scoring exhibition leads with AI business card scanner capabilities.">
+  
+  <!-- Google Fonts: Manrope (headings) and Inter (UI, tables, numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <i data-lucide="shield-check" class="brand-icon"></i>
+        </div>
+        <div class="brand-text">
+          <h1>LeadFlow Pro</h1>
+          <span class="brand-subtitle">ENTERPRISE LEAD MANAGEMENT</span>
+        </div>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-target="exhibitions-view" id="nav-exhibitions">
+          <i data-lucide="calendar" class="nav-icon"></i>
+          <span>Exhibitions</span>
+        </a>
+        <a href="#" class="nav-item" data-target="dashboard-view" id="nav-dashboard">
+          <i data-lucide="layout-dashboard" class="nav-icon"></i>
+          <span>Lead Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-target="detail-view" id="nav-card-records">
+          <i data-lucide="contact-2" class="nav-icon"></i>
+          <span>Card Records</span>
+        </a>
+        <a href="#" class="nav-item" data-target="settings-view" id="nav-settings">
+          <i data-lucide="settings" class="nav-icon"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-add-lead" id="sidebar-add-lead-btn">
+          <i data-lucide="plus" class="btn-icon"></i>
+          <span>Add Lead</span>
+        </button>
+        
+        <a href="#" class="help-link" id="help-center-btn">
+          <i data-lucide="help-circle" class="help-icon"></i>
+          <span>Help Center</span>
+        </a>
+        
+        <div class="theme-toggle-container">
+          <div class="theme-toggle-label">
+            <i data-lucide="moon" class="toggle-icon"></i>
+            <span>Dark Mode</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="theme-checkbox">
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- TOP BAR -->
+      <header class="top-bar">
+        <div class="search-container">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" placeholder="Search for anything..." id="global-search-input">
+        </div>
+        
+        <div class="top-bar-actions">
+          <nav class="top-nav">
+            <a href="#" class="top-nav-link" id="topnav-analytics">Analytics</a>
+            <a href="#" class="top-nav-link" id="topnav-recent">Recent</a>
+            <a href="#" class="top-nav-link" id="topnav-exports">Exports</a>
+          </nav>
+          
+          <div class="divider-v"></div>
+          
+          <div class="notification-wrapper">
+            <button class="icon-btn notification-btn" id="notifications-bell">
+              <i data-lucide="bell" class="top-icon"></i>
+              <span class="badge-dot" id="bell-dot"></span>
+            </button>
+            
+            <!-- Notification Dropdown Menu -->
+            <div class="notifications-dropdown hidden" id="notifications-dropdown-panel">
+              <div class="dropdown-header">
+                <span>Alerts & Activity</span>
+                <button class="mark-read-btn" id="btn-mark-all-read">Mark all read</button>
+              </div>
+              <div class="dropdown-body" id="notifications-list">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+          
+          <button class="icon-btn launcher-btn" id="app-launcher">
+            <i data-lucide="grid" class="top-icon"></i>
+          </button>
+          
+          <div class="user-profile" id="user-profile-menu">
+            <div class="user-info">
+              <span class="user-name">Johan Admin</span>
+              <span class="user-role">ENTERPRISE PLAN</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop" alt="User Avatar" class="user-avatar">
+          </div>
+        </div>
+      </header>
+      
+      <!-- VIEW 1: EXHIBITIONS OVERVIEW -->
+      <section id="exhibitions-view" class="content-view active">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Exhibition Overview</h2>
+            <p class="view-description">Managing leads across 4 active global events</p>
+          </div>
+          <button class="btn btn-primary" id="exhibition-add-btn">
+            <i data-lucide="plus-circle" class="btn-icon"></i>
+            <span>Add New Exhibition</span>
+          </button>
+        </div>
+        
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">TOTAL LEADS COLLECTED</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="users" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="exh-metric-leads">2,482</span>
+              <span class="metric-trend trend-up">
+                <i data-lucide="arrow-up" class="trend-icon"></i> 12%
+              </span>
+            </div>
+            <span class="metric-subtext">vs. last month</span>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">NEW CARD SCANS</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="copy" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="exh-metric-scans">894</span>
+              <span class="metric-trend trend-up">
+                <i data-lucide="arrow-up" class="trend-icon"></i> 8.4%
+              </span>
+            </div>
+            <span class="metric-subtext">Direct app integration</span>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">CONVERSION RATE</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="check-circle-2" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="exh-metric-conv">14.2%</span>
+              <span class="metric-trend trend-down">
+                <i data-lucide="arrow-down" class="trend-icon"></i> 2.1%
+              </span>
+            </div>
+            <span class="metric-subtext">From initial scan</span>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">PENDING FOLLOW-UPS</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="clock" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="exh-metric-pending">42</span>
+            </div>
+            <span class="metric-subtext danger-text font-medium">Requires urgent action</span>
+          </div>
+        </div>
+        
+        <!-- Dashboard Sub-Layout (Table + Sidebar) -->
+        <div class="dashboard-layout-grid">
+          <!-- Recent Exhibitions Table -->
+          <div class="card grid-span-8">
+            <div class="card-header">
+              <h3 class="card-title">Recent Exhibitions</h3>
+              <div class="card-actions">
+                <button class="btn btn-outline btn-sm" id="exhibitions-filter-btn">
+                  <i data-lucide="sliders-horizontal" class="btn-icon-sm"></i>
+                  <span>Filter</span>
+                </button>
+                <button class="btn btn-outline btn-sm" id="exhibitions-export-btn">
+                  <i data-lucide="download" class="btn-icon-sm"></i>
+                  <span>Export</span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="table-container">
+              <table class="data-table" id="exhibitions-table">
+                <thead>
+                  <tr>
+                    <th>EXHIBITION NAME</th>
+                    <th>DATE RANGE</th>
+                    <th>TOTAL LEADS</th>
+                    <th>LEAD QUALITY</th>
+                    <th>STATUS</th>
+                    <th class="text-right">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="exhibitions-table-body">
+                  <!-- Dynamic content populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="card-footer">
+              <span class="table-summary" id="exhibitions-page-summary">Showing 3 of 24 Exhibitions</span>
+              <div class="pagination">
+                <button class="btn btn-outline btn-icon-only btn-sm" disabled><i data-lucide="chevron-left"></i></button>
+                <button class="btn btn-outline btn-icon-only btn-sm" disabled><i data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Top Performing Agents -->
+          <div class="card grid-span-4">
+            <div class="card-header">
+              <h3 class="card-title">Top Performing Agents</h3>
+            </div>
+            <div class="agents-list" id="top-agents-list">
+              <!-- Dynamic agents populated by JS -->
+            </div>
+            <div class="card-footer-action">
+              <button class="btn btn-outline btn-full" id="btn-team-analytics">View Team Analytics</button>
+            </div>
+          </div>
+          
+          <!-- Lead Collection Velocity Chart -->
+          <div class="card grid-span-12">
+            <div class="card-header">
+              <h3 class="card-title">Lead Collection Velocity</h3>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-color color-primary"></span>
+                  <span class="legend-label">Active Scans</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color color-muted"></span>
+                  <span class="legend-label">Manual Entries</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="chart-container">
+              <div class="bar-chart" id="velocity-bar-chart">
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="bar bar-manual" style="height: 30%"></div>
+                    <div class="bar bar-active" style="height: 45%"></div>
+                  </div>
+                  <span class="chart-axis-label">MON</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="bar bar-manual" style="height: 40%"></div>
+                    <div class="bar bar-active" style="height: 60%"></div>
+                  </div>
+                  <span class="chart-axis-label">TUE</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="bar bar-manual" style="height: 55%"></div>
+                    <div class="bar bar-active" style="height: 80%"></div>
+                  </div>
+                  <span class="chart-axis-label">WED</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bars-highlighted">
+                    <div class="bar bar-manual" style="height: 65%"></div>
+                    <div class="bar bar-active highlight-bar" style="height: 95%"></div>
+                  </div>
+                  <span class="chart-axis-label bold-label">THU</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="bar bar-manual" style="height: 50%"></div>
+                    <div class="bar bar-active" style="height: 70%"></div>
+                  </div>
+                  <span class="chart-axis-label">FRI</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="bar bar-manual" style="height: 35%"></div>
+                    <div class="bar bar-active" style="height: 55%"></div>
+                  </div>
+                  <span class="chart-axis-label">SAT</span>
+                </div>
+                <div class="chart-bar-group">
+                  <div class="chart-bars">
+                    <div class="bar bar-manual" style="height: 25%"></div>
+                    <div class="bar bar-active" style="height: 40%"></div>
+                  </div>
+                  <span class="chart-axis-label">SUN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- VIEW 2: LEAD DASHBOARD -->
+      <section id="dashboard-view" class="content-view hidden">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Lead Dashboard</h2>
+            <p class="view-description">Overview of your current exhibition leads and activity.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline" id="leads-bulk-export">
+              <i data-lucide="download" class="btn-icon"></i>
+              <span>Bulk Export</span>
+            </button>
+            <button class="btn btn-primary" id="leads-new-lead-btn">
+              <i data-lucide="plus" class="btn-icon"></i>
+              <span>New Lead</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">TOTAL LEADS</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="users-2" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="ld-metric-total">247</span>
+              <span class="metric-trend trend-up">
+                <i data-lucide="trending-up" class="trend-icon"></i> +12%
+              </span>
+            </div>
+            <span class="metric-subtext">vs last period</span>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">ACTIVE LEADS</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="zap" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="ld-metric-active">89</span>
+              <span class="metric-trend trend-up">
+                <i data-lucide="trending-up" class="trend-icon"></i> +5.3%
+              </span>
+            </div>
+            <span class="metric-subtext">from CES 2024</span>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">QUALIFIED</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="shield-check" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="ld-metric-qualified">34</span>
+              <span class="metric-trend trend-down">
+                <i data-lucide="trending-down" class="trend-icon"></i> -2%
+              </span>
+            </div>
+            <span class="metric-subtext">conversion rate</span>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">PENDING FOLLOW-UPS</span>
+              <div class="metric-icon-wrapper">
+                <i data-lucide="help-circle" class="metric-icon"></i>
+              </div>
+            </div>
+            <div class="metric-value-container">
+              <span class="metric-value" id="ld-metric-pending">12</span>
+              <span class="metric-trend trend-info">
+                <i data-lucide="alert-circle" class="trend-icon"></i> 4 High
+              </span>
+            </div>
+            <span class="metric-subtext info-text font-medium">High priority actions</span>
+          </div>
+        </div>
+        
+        <!-- Table Controls & Filters -->
+        <div class="card">
+          <div class="table-controls">
+            <div class="tabs">
+              <button class="tab-item active" id="tab-all-leads">All Leads</button>
+            </div>
+            
+            <div class="filters-container">
+              <div class="select-wrapper">
+                <select id="filter-exhibition" class="filter-select">
+                  <option value="all">All Exhibitions</option>
+                  <!-- Dynamic exhibition options -->
+                </select>
+                <i data-lucide="chevron-down" class="select-arrow"></i>
+              </div>
+              
+              <div class="select-wrapper">
+                <select id="filter-status" class="filter-select">
+                  <option value="all">All Status</option>
+                  <option value="NEW">New</option>
+                  <option value="CONTACTED">Contacted</option>
+                  <option value="QUALIFIED">Qualified</option>
+                  <option value="UNQUALIFIED">Unqualified</option>
+                </select>
+                <i data-lucide="chevron-down" class="select-arrow"></i>
+              </div>
+              
+              <div class="search-box">
+                <i data-lucide="search" class="search-box-icon"></i>
+                <input type="text" placeholder="Search by name or company..." id="lead-search-input">
+              </div>
+            </div>
+          </div>
+          
+          <div class="table-container">
+            <table class="data-table" id="leads-table">
+              <thead>
+                <tr>
+                  <th style="width: 48px;">
+                    <label class="checkbox-container">
+                      <input type="checkbox" id="select-all-leads">
+                      <span class="checkmark"></span>
+                    </label>
+                  </th>
+                  <th>LEAD NAME</th>
+                  <th>COMPANY</th>
+                  <th>SOURCE EXHIBITION</th>
+                  <th>STATUS</th>
+                  <th>ASSIGNED AGENT</th>
+                  <th>LAST ACTIVITY</th>
+                  <th class="text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body">
+                <!-- Dynamic leads rows will populate here -->
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="card-footer">
+            <span class="table-summary" id="leads-page-summary">Showing 1 to 4 of 247 leads</span>
+            <div class="pagination">
+              <button class="btn btn-outline btn-icon-only btn-sm" id="leads-prev-page"><i data-lucide="chevron-left"></i></button>
+              <div class="pagination-pages" id="leads-page-numbers">
+                <button class="btn btn-page active">1</button>
+                <button class="btn btn-page">2</button>
+                <button class="btn btn-page">3</button>
+              </div>
+              <button class="btn btn-outline btn-icon-only btn-sm" id="leads-next-page"><i data-lucide="chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating Add Lead Button -->
+        <button class="floating-fab" id="floating-add-lead-btn" title="Add New Lead">
+          <i data-lucide="plus"></i>
+        </button>
+      </section>
+      
+      <!-- VIEW 3: LEAD DETAIL CARD RECORD -->
+      <section id="detail-view" class="content-view hidden">
+        <div class="detail-header-bar">
+          <div class="detail-header-left">
+            <button class="back-btn" id="detail-back-btn">
+              <i data-lucide="arrow-left"></i>
+            </button>
+            <h2 class="view-title">Lead Record Details</h2>
+            <div class="divider-v"></div>
+            <span class="badge badge-primary font-bold" id="detail-status-badge">ACTIVE PROSPECT</span>
+            <span class="detail-timestamp" id="detail-updated-time">Last updated 2 hours ago</span>
+          </div>
+          
+          <div class="detail-header-actions">
+            <button class="btn btn-text-danger" id="detail-delete-btn">
+              <i data-lucide="trash-2" class="btn-icon"></i>
+              <span>Delete</span>
+            </button>
+            <button class="btn btn-primary" id="detail-save-btn">
+              <i data-lucide="save" class="btn-icon"></i>
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="detail-layout-grid">
+          <!-- Left Column -->
+          <div class="detail-col-left">
+            <!-- Scanned Source Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title-caps">SCANNED SOURCE</h3>
+                <div class="card-header-icons">
+                  <button class="icon-btn-sm" id="btn-zoom-card" title="Zoom Card"><i data-lucide="search-code"></i></button>
+                  <button class="icon-btn-sm" id="btn-expand-card" title="Full Screen Card"><i data-lucide="maximize-2"></i></button>
+                </div>
+              </div>
+              <div class="card-body-scan">
+                <div class="scanned-card-wrapper" id="scanned-card-container">
+                  <img src="assets/business_card_mock.svg" alt="Scanned Business Card" class="scanned-card-img" id="detail-card-img">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Metrics & Activity Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title-caps">METRICS & ACTIVITY</h3>
+              </div>
+              <div class="activity-metrics-list">
+                <div class="activity-metric-item">
+                  <span class="activity-metric-label">Acquisition Source</span>
+                  <span class="activity-metric-value" id="detail-acq-source">TechExpo 2024</span>
+                </div>
+                <div class="activity-metric-item">
+                  <span class="activity-metric-label">Engagement Score</span>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 75%;" id="detail-engagement-bar"></div>
+                    <span class="progress-bar-label" id="detail-engagement-score">75%</span>
+                  </div>
+                </div>
+                <div class="activity-metric-item">
+                  <span class="activity-metric-label">Assigned Agent</span>
+                  <div class="agent-compact-badge" id="detail-assigned-agent-wrapper">
+                    <!-- Dynamic agent avatar/name -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Column -->
+          <div class="detail-col-right">
+            <!-- Lead Information Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title font-semibold">
+                  <i data-lucide="user" class="card-header-icon"></i>
+                  <span>Lead Information</span>
+                </h3>
+              </div>
+              <div class="card-body">
+                <form id="lead-info-form" class="grid-form">
+                  <div class="form-group col-span-6">
+                    <label for="detail-fullname">FULL NAME</label>
+                    <input type="text" id="detail-fullname" value="Sarah Johnson" required>
+                  </div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="detail-company">COMPANY</label>
+                    <input type="text" id="detail-company" value="NexTech Solutions">
+                  </div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="detail-jobtitle">JOB TITLE</label>
+                    <input type="text" id="detail-jobtitle" value="Senior Director of IT">
+                  </div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="detail-email">EMAIL ADDRESS</label>
+                    <input type="email" id="detail-email" value="s.johnson@nextech.com">
+                  </div>
+                  
+                  <div class="form-group col-span-12">
+                    <label for="detail-phone">PHONE NUMBER</label>
+                    <input type="text" id="detail-phone" value="+1 (555) 012-3456">
+                  </div>
+                  
+                  <div class="form-divider-text col-span-12">CUSTOM RECORD FIELDS</div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="detail-region">REGION</label>
+                    <div class="select-wrapper">
+                      <select id="detail-region">
+                        <option value="North America">North America</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Asia Pacific">Asia Pacific</option>
+                        <option value="Latin America">Latin America</option>
+                      </select>
+                      <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="detail-leadsource">LEAD SOURCE</label>
+                    <div class="select-wrapper">
+                      <select id="detail-leadsource">
+                        <!-- Loaded dynamically with exhibitions -->
+                      </select>
+                      <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="detail-budget">LEAD BUDGET</label>
+                    <input type="text" id="detail-budget" value="$50,000 - $100,000">
+                  </div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="detail-priority">PRIORITY</label>
+                    <div class="select-wrapper">
+                      <select id="detail-priority">
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HIGH">High</option>
+                      </select>
+                      <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-12">
+                    <label for="detail-socials">SOCIAL MEDIA LINKS</label>
+                    <input type="text" id="detail-socials" placeholder="e.g. linkedin.com/in/username">
+                  </div>
+                </form>
+              </div>
+            </div>
+            
+            <!-- Interaction Notes Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title font-semibold">
+                  <i data-lucide="file-text" class="card-header-icon"></i>
+                  <span>Interaction Notes</span>
+                </h3>
+                <button class="icon-btn-sm text-primary" id="btn-add-note" title="Add Note"><i data-lucide="plus-circle"></i></button>
+              </div>
+              <div class="card-body">
+                <div class="notes-timeline" id="detail-notes-timeline">
+                  <!-- Notes will be loaded here dynamically -->
+                </div>
+                
+                <!-- Add Note Form Modal/Inline -->
+                <div class="add-note-inline hidden" id="add-note-inline-container">
+                  <textarea placeholder="Write a note..." id="new-note-text" rows="3"></textarea>
+                  <div class="add-note-actions">
+                    <button class="btn btn-outline btn-sm" id="btn-cancel-note">Cancel</button>
+                    <button class="btn btn-primary btn-sm" id="btn-save-note">Add Note</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- VIEW 4: ADD NEW LEAD RECORD -->
+      <section id="add-lead-view" class="content-view hidden">
+        <div class="breadcrumbs">
+          <a href="#" class="breadcrumb-link" id="breadcrumb-leads-link">LEAD DASHBOARD</a>
+          <i data-lucide="chevron-right" class="breadcrumb-separator"></i>
+          <span class="breadcrumb-active">ADD NEW LEAD</span>
+        </div>
+        
+        <div class="add-lead-layout-grid">
+          <!-- Left Column -->
+          <div class="add-lead-col-left">
+            <!-- Business Card Scan Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title font-semibold">Business Card Scan</h3>
+              </div>
+              <div class="card-body">
+                <p class="card-body-description text-muted">Upload a clear photo of the business card to auto-fill details using AI extraction.</p>
+                
+                <div class="upload-dropzone" id="card-upload-dropzone">
+                  <input type="file" id="card-file-input" accept="image/*" class="hidden">
+                  <div class="dropzone-content">
+                    <div class="dropzone-icon-wrapper">
+                      <i data-lucide="camera" class="dropzone-icon"></i>
+                    </div>
+                    <span class="dropzone-title">Upload Card Image</span>
+                    <span class="dropzone-subtitle">PNG, JPG up to 10MB</span>
+                  </div>
+                  <div class="preview-container hidden" id="dropzone-preview-container">
+                    <img src="" alt="Card Preview" id="dropzone-preview-img">
+                    <button class="btn-remove-preview" id="btn-remove-preview" type="button"><i data-lucide="x"></i></button>
+                  </div>
+                </div>
+                
+                <button class="btn btn-outline btn-full margin-top-md" id="btn-simulate-ocr">
+                  <i data-lucide="cpu" class="btn-icon"></i>
+                  <span>Simulate AI Scan</span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Metadata Extraction Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title-caps">METADATA EXTRACTION</h3>
+              </div>
+              <div class="ocr-status-list">
+                <div class="ocr-status-item">
+                  <span class="ocr-status-label">OCR Status</span>
+                  <div class="ocr-status-value">
+                    <span class="status-indicator color-info" id="ocr-indicator"></span>
+                    <span id="ocr-status-text">Ready to Scan</span>
+                  </div>
+                </div>
+                <div class="ocr-status-item">
+                  <span class="ocr-status-label">Confidence Score</span>
+                  <span class="ocr-status-value font-semibold" id="ocr-confidence">- %</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Column -->
+          <div class="add-lead-col-right">
+            <!-- New Lead Details Card -->
+            <div class="card">
+              <div class="card-header flex-between">
+                <div>
+                  <h3 class="card-title font-semibold">New Lead Details</h3>
+                  <p class="card-body-description text-muted">Capture essential information for enterprise follow-up.</p>
+                </div>
+                <div class="card-header-actions">
+                  <button class="btn btn-outline btn-sm margin-right-sm" id="btn-add-lead-discard">Discard</button>
+                  <button class="btn btn-primary btn-sm" id="btn-add-lead-save">Save Lead</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="new-lead-form" class="grid-form">
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-fullname">FULL NAME</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="user" class="input-field-icon"></i>
+                      <input type="text" id="new-fullname" placeholder="e.g. Jonathan Ive" required>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-company">COMPANY</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="building-2" class="input-field-icon"></i>
+                      <input type="text" id="new-company" placeholder="e.g. Acme Corp" required>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-department">DEPARTMENT</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="users" class="input-field-icon"></i>
+                      <input type="text" id="new-department" placeholder="e.g. Marketing">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-jobtitle">TITLE</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="briefcase" class="input-field-icon"></i>
+                      <input type="text" id="new-jobtitle" placeholder="e.g. VP of Product">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-phone">PHONE NUMBER</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="phone" class="input-field-icon"></i>
+                      <input type="text" id="new-phone" placeholder="+1 (555) 000-0000">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-email">EMAIL ADDRESS</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="mail" class="input-field-icon"></i>
+                      <input type="email" id="new-email" placeholder="j.ive@acme.com" required>
+                    </div>
+                  </div>
+                  
+                  <div class="form-divider-text col-span-12">Context & Source</div>
+                  
+                  <div class="form-group col-span-6">
+                    <label for="new-leadsource">LEAD SOURCE</label>
+                    <div class="select-wrapper">
+                      <select id="new-leadsource">
+                        <!-- Loaded dynamically with exhibitions -->
+                      </select>
+                      <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6">
+                    <label>PRIORITY LEVEL</label>
+                    <div class="segmented-control" id="new-priority-segment">
+                      <button type="button" class="segment-btn" data-value="LOW">LOW</button>
+                      <button type="button" class="segment-btn active" data-value="MEDIUM">MEDIUM</button>
+                      <button type="button" class="segment-btn" data-value="HIGH">HIGH</button>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-followup-date">FOLLOW-UP DATE</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="calendar" class="input-field-icon"></i>
+                      <input type="date" id="new-followup-date">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-6 icon-input">
+                    <label for="new-tags">TAGS</label>
+                    <div class="input-icon-wrapper">
+                      <i data-lucide="tag" class="input-field-icon"></i>
+                      <input type="text" id="new-tags" placeholder="e.g. High-intent, Tech, Q4-Lead">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group col-span-12">
+                    <label for="new-notes">ADDITIONAL NOTES</label>
+                    <textarea id="new-notes" rows="4" placeholder="Briefly describe the interaction or specific requirements..."></textarea>
+                  </div>
+                </form>
+              </div>
+              <div class="card-footer-info">
+                <i data-lucide="info" class="footer-info-icon"></i>
+                <span>Lead will be automatically assigned to you.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- VIEW 5: SETTINGS VIEW -->
+      <section id="settings-view" class="content-view hidden">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Settings</h2>
+            <p class="view-description">Configure LeadFlow Pro dashboard preferences and integrations.</p>
+          </div>
+        </div>
+        
+        <div class="dashboard-layout-grid">
+          <!-- User Profile Settings -->
+          <div class="card grid-span-6">
+            <div class="card-header">
+              <h3 class="card-title font-semibold">User Profile Settings</h3>
+            </div>
+            <div class="card-body">
+              <div class="profile-settings-header">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop" alt="Profile" class="profile-large-avatar">
+                <div>
+                  <button class="btn btn-outline btn-sm">Change Photo</button>
+                  <p class="text-xs text-muted margin-top-xs">JPG or PNG. Max size 2MB.</p>
+                </div>
+              </div>
+              
+              <form class="grid-form margin-top-md" id="profile-settings-form">
+                <div class="form-group col-span-12">
+                  <label for="settings-username">DISPLAY NAME</label>
+                  <input type="text" id="settings-username" value="Johan Admin">
+                </div>
+                <div class="form-group col-span-12">
+                  <label for="settings-role">ORGANIZATIONAL ROLE</label>
+                  <input type="text" id="settings-role" value="Global Manager" readonly>
+                </div>
+                <div class="form-group col-span-12">
+                  <label for="settings-email">EMAIL ADDRESS</label>
+                  <input type="email" id="settings-email" value="j.admin@leadflowpro.com">
+                </div>
+                <button type="button" class="btn btn-primary margin-top-md" id="settings-save-profile">Save Profile</button>
+              </form>
+            </div>
+          </div>
+          
+          <!-- OCR Scan Preferences -->
+          <div class="card grid-span-6">
+            <div class="card-header">
+              <h3 class="card-title font-semibold">AI Scan & OCR Preferences</h3>
+            </div>
+            <div class="card-body">
+              <div class="preference-toggle-item">
+                <div>
+                  <h4 class="preference-title">Auto-Save Scanned Leads</h4>
+                  <p class="preference-description">Automatically create a lead record as soon as OCR extraction completes.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settings-autosave" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              
+              <div class="preference-toggle-item">
+                <div>
+                  <h4 class="preference-title">Confidence Threshold Alert</h4>
+                  <p class="preference-description">Flag scan records that fall below a 90% confidence score for manual review.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settings-threshold" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              
+              <div class="preference-toggle-item">
+                <div>
+                  <h4 class="preference-title">AI Contact Enrichment</h4>
+                  <p class="preference-description">Attempt to automatically locate LinkedIn profiles for new business card scans.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settings-enrichment">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              
+              <div class="form-divider-text margin-top-md">API Integration Status</div>
+              <div class="integration-status-box success">
+                <i data-lucide="check-circle" class="integration-icon"></i>
+                <div>
+                  <span class="integration-title">Stitch OCR API Connected</span>
+                  <span class="integration-subtitle">Active connection with latency 112ms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+  
+  <!-- MODAL: ADD NEW EXHIBITION -->
+  <div class="modal-backdrop hidden" id="exhibition-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Add New Exhibition</h3>
+        <button class="modal-close-btn" id="btn-close-exh-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="add-exhibition-form" class="grid-form">
+          <div class="form-group col-span-12">
+            <label for="modal-exh-name">EXHIBITION NAME</label>
+            <input type="text" id="modal-exh-name" placeholder="e.g. CES 2025" required>
+          </div>
+          <div class="form-group col-span-12">
+            <label for="modal-exh-location">LOCATION</label>
+            <input type="text" id="modal-exh-location" placeholder="e.g. Las Vegas, NV" required>
+          </div>
+          <div class="form-group col-span-6">
+            <label for="modal-exh-date">DATE RANGE</label>
+            <input type="text" id="modal-exh-date" placeholder="e.g. Jan 07 - Jan 10" required>
+          </div>
+          <div class="form-group col-span-6">
+            <label for="modal-exh-quality">LEAD QUALITY RATING (1-5)</label>
+            <select id="modal-exh-quality">
+              <option value="1">1 Star</option>
+              <option value="2">2 Stars</option>
+              <option value="3" selected>3 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="5">5 Stars</option>
+            </select>
+          </div>
+          <div class="form-group col-span-12">
+            <label for="modal-exh-status">STATUS</label>
+            <select id="modal-exh-status">
+              <option value="ACTIVE">Active</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-cancel-exh-modal">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-exh-modal">Save Exhibition</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX: CARD IMAGE ZOOM -->
+  <div class="modal-backdrop hidden" id="card-zoom-modal">
+    <div class="zoom-lightbox-container">
+      <button class="lightbox-close-btn" id="btn-close-zoom-modal"><i data-lucide="x"></i></button>
+      <img src="assets/business_card_mock.svg" alt="Zoomed Business Card" class="zoom-lightbox-img" id="zoom-lightbox-img">
+    </div>
+  </div>
+
+  <!-- BULK ACTIONS TOOLBAR -->
+  <div class="bulk-actions-bar hidden" id="bulk-actions-toolbar">
+    <div class="bulk-content">
+      <span class="bulk-count-label" id="bulk-selected-count">0 leads selected</span>
+      <div class="bulk-divider"></div>
+      <button class="btn btn-outline btn-sm" id="btn-bulk-export">
+        <i data-lucide="download" class="btn-icon-sm"></i> Export CSV
+      </button>
+      <button class="btn btn-text-danger btn-sm" id="btn-bulk-delete">
+        <i data-lucide="trash-2" class="btn-icon-sm"></i> Delete Records
+      </button>
+    </div>
+    <button class="icon-btn-sm text-primary" id="btn-close-bulk-bar" style="margin-left: 12px;"><i data-lucide="x"></i></button>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast hidden" id="notification-toast">
+    <div class="toast-content">
+      <i data-lucide="info" class="toast-icon" id="toast-icon"></i>
+      <span class="toast-message" id="toast-message">Action completed successfully.</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
